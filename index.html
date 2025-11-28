@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dominando a Mixagem no Reaper | Estúdio Neto</title>
+    <style>
+        /* RESET E ESTILOS GERAIS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #121212;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1, h2, h3 {
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        span.highlight {
+            color: #4db6ac; /* Azul Turquesa estilo Reaper */
+        }
+
+        /* BOTÕES */
+        .btn {
+            display: inline-block;
+            background: linear-gradient(90deg, #ff9800, #f57c00);
+            color: #fff;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(245, 124, 0, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(245, 124, 0, 0.6);
+        }
+
+        /* HERO SECTION COM IMAGEM DE FUNDO */
+        header {
+            /* Imagem de estúdio profissional com filtro escuro por cima */
+            background: linear-gradient(rgba(13, 27, 42, 0.85), rgba(27, 38, 59, 0.95)), url('https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            padding: 100px 0;
+            text-align: center;
+            border-bottom: 3px solid #4db6ac;
+        }
+
+        .hero-logo {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #ccc;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            line-height: 1.2;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.7);
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: #dbe4eb;
+            margin-bottom: 50px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+        }
+
+        /* SEÇÃO DE BENEFÍCIOS */
+        .features {
+            padding: 60px 0;
+            background-color: #1e1e1e;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .feature-card {
+            background: #252525;
+            padding: 30px;
+            border-radius: 10px;
+            border-top: 4px solid #4db6ac;
+            text-align: center;
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        /* O QUE VOCÊ VAI APRENDER */
+        .content-list {
+            padding: 60px 0;
+        }
+
+        .content-box {
+            background: #252525;
+            padding: 40px;
+            border-radius: 15px;
+            border: 1px solid #333;
+        }
+
+        .chapter-list {
+            list-style: none;
+            margin-top: 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .chapter-list li {
+            background: #1e1e1e;
+            padding: 10px 15px;
+            border-radius: 5px;
+            border-left: 3px solid #ff9800;
+            display: flex;
+            align-items: center;
+        }
+
+        /* PROVA SOCIAL (DEPOIMENTOS) */
+        .testimonials {
+            padding: 60px 0;
+            background-color: #151a20;
+            border-top: 1px solid #333;
+            border-bottom: 1px solid #333;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .review-card {
+            background: #1e1e1e;
+            padding: 25px;
+            border-radius: 8px;
+            font-style: italic;
+        }
+
+        .stars {
+            color: #ffca28;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .user-name {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+            font-style: normal;
+            color: #4db6ac;
+            font-size: 0.9rem;
+        }
+
+        /* PREÇO E CTA FINAL */
+        .offer-section {
+            padding: 80px 0;
+            background: linear-gradient(0deg, #0f151a 0%, #162028 100%);
+            text-align: center;
+        }
+
+        .price-tag {
+            font-size: 1.2rem;
+            color: #888;
+            text-decoration: line-through;
+        }
+
+        .price-final {
+            font-size: 4rem;
+            color: #4db6ac;
+            font-weight: 800;
+            margin: 10px 0 30px;
+        }
+
+        .guarantee {
+            margin-top: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            color: #81c784;
+            font-weight: bold;
+        }
+
+        footer {
+            background-color: #000;
+            padding: 40px 0;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* RESPONSIVIDADE */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2rem; }
+            .chapter-list { grid-template-columns: 1fr; }
+            .price-final { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO SECTION -->
+    <header>
+        <div class="container">
+            <div class="hero-logo">ESTÚDIO NETO APRESENTA</div>
+            <h1 class="hero-title">
+                Alcance Qualidade de Estúdio<br>
+                Usando Apenas <span class="highlight">Plugins Nativos</span>
+            </h1>
+            <p class="hero-subtitle">
+                O guia definitivo de mixagem e masterização no Reaper. Economize dinheiro, poupe CPU e atinja resultados profissionais.
+            </p>
+
+            <!-- BOTÃO TOPO -->
+            <a href="https://pay.hotmart.com/O103179484A" class="btn">QUERO BAIXAR O EBOOK AGORA</a>
+            <p style="margin-top: 15px; font-size: 0.9rem; color: #ccc;">📥 Download imediato em PDF</p>
+        </div>
+    </header>
+
+    <!-- VANTAGENS -->
+    <section class="features">
+        <div class="container">
+            <h2 style="text-align: center;">Por que este método funciona?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3>Economia Real</h3>
+                    <p>Pare de gastar fortunas com plugins Waves ou FabFilter. Aprenda a extrair 100% do potencial das ferramentas que você já tem.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <h3>Desempenho Máximo</h3>
+                    <p>O Reaper é leve. Usando plugins nativos, você mixa projetos de 50 canais no seu notebook sem travamentos.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎚️</div>
+                    <h3>Método Prático</h3>
+                    <p>Sem "tecniquês" difícil. Um fluxo de trabalho passo a passo, da organização inicial até a masterização final.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTEÚDO -->
+    <section class="content-list">
+        <div class="container">
+            <div class="content-box">
+                <h2 style="text-align: center; margin-bottom: 20px;">O que você vai aprender nas mais de 30 páginas:</h2>
+                <ul class="chapter-list">
+                    <li>📂 Organização e Housekeeping</li>
+                    <li>🔊 Gain Staging e Headroom</li>
+                    <li>🎛️ Folder Tracks e Roteamento</li>
+                    <li>🎚️ A Mixagem Estática (Volume/Pan)</li>
+                    <li>📉 Equalização Cirúrgica (ReaEQ)</li>
+                    <li>🔨 Compressão e Dinâmica (ReaComp)</li>
+                    <li>🌌 Reverbs, Delays e Ambiência</li>
+                    <li>🤖 Automação para dar Vida</li>
+                    <li>💿 Masterização Nativa (LUFS)</li>
+                    <li>🎁 BÔNUS: Estudo de Caso Banda Completa</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROVA SOCIAL (DEPOIMENTOS) -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 style="text-align: center;">Quem leu, aprovou ✅</h2>
+            <div class="testimonial-grid">
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    "Eu sempre achei que precisava de plugins caros. O capítulo sobre Gain Staging e o ReaComp mudou completamente o som da minha bateria."
+                    <span class="user-name">Carlos M. - Produtor Musical</span>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    "Direto ao ponto. O guia de masterização no final já valeu o preço do ebook. Minhas músicas finalmente soam altas no Spotify."
+                    <span class="user-name">Fernanda S. - Cantora e Compositora</span>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    "Simplesmente o melhor material sobre Reaper em português. O passo a passo da banda completa me salvou num projeto urgente."
+                    <span class="user-name">Ricardo L. - Engenheiro de Áudio</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OFERTA -->
+    <section class="offer-section" id="pagamento">
+        <div class="container">
+            <h3>Oferta de Lançamento - Estúdio Neto</h3>
+            <p style="margin-top: 10px; color: #ccc;">Acesso vitalício ao material completo em PDF.</p>
+            
+            <div style="margin-top: 30px;">
+                <span class="price-tag">De R$ 97,90</span>
+                <div class="price-final">Por R$ 25,90</div>
+            </div>
+
+            <!-- BOTÃO FINAL -->
+            <a href="https://pay.hotmart.com/O103179484A" class="btn" style="padding: 20px 60px; font-size: 1.5rem;">COMPRAR AGORA</a>
+
+            <div class="guarantee">
+                <span>🛡️</span> 7 Dias de Garantia Incondicional
+            </div>
+            
+            <img src="https://img.shields.io/badge/Pagamento-Seguro-green?style=flat-square&logo=lock" alt="Compra Segura" style="margin-top: 20px; opacity: 0.8;">
+        </div>
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer>
+        <div class="container">
+            <h3>ESTÚDIO NETO</h3>
+            <p>Produção Musical & Áudio Profissional</p>
+            <p style="margin-top: 20px;">&copy; 2025 Todos os direitos reservados.</p>
+            <p style="font-size: 0.8rem; margin-top: 10px;">Contato: erdipe12@gmail.com</p>
+        </div>
+    </footer>
+
+</body>
+</html>
